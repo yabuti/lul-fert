@@ -219,9 +219,9 @@ function About() {
             <span className="text-xs font-bold text-sky-dark uppercase tracking-widest">About Lul Fert</span>
             <h2 className="text-3xl sm:text-4xl font-black text-navy mt-3 mb-6">One Team, Two Superpowers</h2>
             <p className="text-lg text-slate-600 max-w-3xl mx-auto lg:mx-0">
-              Lul Fert is a digital growth partner built on a developer and a marketer working as one team.
+              Lul Fert is a digital growth partner built on a developer and a social media manager working as one team.
               Your website is built by someone who codes it from scratch, and your social media is run by a
-              certified marketer — so everything lives under one roof.
+              certified social media manager and digital marketer — so everything lives under one roof.
             </p>
             <p className="text-slate-500 max-w-2xl mx-auto lg:mx-0 mt-3">
               From AI-powered platforms and booking systems to TikTok and Meta campaigns, we handle the
@@ -280,7 +280,7 @@ function Services() {
       icon: Megaphone,
       title: 'Social Media Work',
       tag: 'Grow your audience',
-      desc: 'Strategy-led social media managed by a certified marketer — content, reels, ads and community that turn followers into customers.',
+      desc: 'Strategy-led social media managed by a certified social media manager and digital marketer — content, reels, ads and community that turn followers into customers.',
       gradient: 'from-sky to-sky-dark',
       items: [
         { icon: Share2, t: 'Social Media Management', d: 'Full-page management — planning, scheduling, posting, and engagement.' },
@@ -586,7 +586,7 @@ function Contact() {
                 </div>
               </div>
               <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
-                <div className="text-sm font-bold text-white">Yeabsira — Social Media</div>
+                <div className="text-sm font-bold text-white">Yeabsira — Social Media Manager &amp; Digital Marketer</div>
                 <div className="text-xs text-slate-300 mt-1">yeabsiraterefe21@gmail.com</div>
                 <div className="text-xs text-slate-300 flex items-center gap-1.5 mt-0.5">
                   <Phone size={12} /> 0967 033 544 / 0915 840 037
