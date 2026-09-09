@@ -172,7 +172,6 @@ function About() {
       fact: 'React · Python · Flutter · AI',
       link: 'https://yeabsera.netlify.app',
       gradient: 'from-sky to-sky-dark',
-      img: '/yeabseragetachew.jpg',
     },
     {
       icon: Instagram,
@@ -182,7 +181,6 @@ function About() {
       fact: 'Khilx Academy Certified · Meta Ads',
       link: 'https://yeabsiraterefe.netlify.app',
       gradient: 'from-sky-dark to-sky-soft',
-      img: '/yeabseraTerefe.jpg',
     },
   ]
   return (
@@ -228,35 +226,22 @@ function About() {
         {/* Founders */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14">
           {founders.map((f) => (
-            <div key={f.name} className="bg-sky-bg border border-sky-soft rounded-3xl overflow-hidden flex flex-col text-left">
-              <div className="relative">
-                <div className="flex justify-center py-6 bg-white border-b border-sky-soft">
-                  <img
-                    src={f.img}
-                    alt={f.name}
-                    loading="lazy"
-                    onError={(e) => (e.currentTarget.style.display = 'none')}
-                    className="h-72 sm:h-96 w-full object-contain"
-                  />
-                </div>
-                <div className={`absolute bottom-4 left-4 w-12 h-12 rounded-xl bg-gradient-to-br ${f.gradient} text-white flex items-center justify-center shadow-lg`}>
-                  <f.icon size={22} />
-                </div>
+            <div key={f.name} className="bg-sky-bg border border-sky-soft rounded-3xl p-7 flex flex-col text-left">
+              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${f.gradient} text-white flex items-center justify-center shadow-md mb-5`}>
+                <f.icon size={22} />
               </div>
-              <div className="p-7">
-                <h3 className="text-xl font-black text-navy">{f.name}</h3>
-                <p className="text-sm font-semibold text-sky-dark mb-3">{f.role}</p>
-                <p className="text-sm text-slate-600 mb-4">{f.desc}</p>
-                <p className="text-xs font-medium text-slate-500 mb-5">{f.fact}</p>
-                <a
-                  href={f.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-dark hover:gap-2.5 transition-all"
-                >
-                  View portfolio <ArrowUpRight size={15} />
-                </a>
-              </div>
+              <h3 className="text-xl font-black text-navy">{f.name}</h3>
+              <p className="text-sm font-semibold text-sky-dark mb-3">{f.role}</p>
+              <p className="text-sm text-slate-600 mb-4">{f.desc}</p>
+              <p className="text-xs font-medium text-slate-500 mb-5">{f.fact}</p>
+              <a
+                href={f.link}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-dark hover:gap-2.5 transition-all mt-auto"
+              >
+                View portfolio <ArrowUpRight size={15} />
+              </a>
             </div>
           ))}
         </div>
@@ -333,31 +318,24 @@ function Services() {
         {/* Pillars */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {pillars.map((p) => (
-            <div key={p.title} className="bg-white border border-sky-soft rounded-3xl overflow-hidden flex flex-col shadow-sm">
-              <div className={`bg-gradient-to-br ${p.gradient} text-white p-8`}>
-                <div className="flex items-center justify-between mb-8">
-                  <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center">
-                    <p.icon size={24} />
-                  </div>
-                  <span className="text-xs font-bold text-white/85 uppercase tracking-wider">{p.tag}</span>
+            <div key={p.title} className="bg-white border border-sky-soft rounded-3xl p-8 flex flex-col">
+              <div className="flex items-center gap-4 mb-5">
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${p.gradient} text-white flex items-center justify-center shadow-sm`}>
+                  <p.icon size={22} />
                 </div>
-                <h3 className="text-2xl font-black mb-2">{p.title}</h3>
-                <p className="text-sm text-white/80">{p.desc}</p>
+                <div>
+                  <h3 className="text-xl font-black text-navy">{p.title}</h3>
+                  <span className="text-xs font-semibold text-sky-dark uppercase tracking-wider">{p.tag}</span>
+                </div>
               </div>
-              <div className="p-8 divide-y divide-sky-soft">
-                {p.items.map((item, i) => (
-                  <div key={item.t} className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
-                    <div className="flex flex-col items-center gap-2 shrink-0">
-                      <div className="w-10 h-10 rounded-xl bg-sky-bg border border-sky-soft flex items-center justify-center">
-                        <item.icon className="text-sky-dark" size={18} />
-                      </div>
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-black text-sky-dark/60">0{i + 1}</span>
-                        <h4 className="text-sm font-bold text-navy">{item.t}</h4>
-                      </div>
-                      <p className="text-xs text-slate-500 mt-1">{item.d}</p>
+              <p className="text-sm text-slate-600 mb-6">{p.desc}</p>
+              <div className="space-y-4 mt-auto">
+                {p.items.map((item) => (
+                  <div key={item.t} className="flex items-start gap-3">
+                    <item.icon className="text-sky-dark shrink-0 mt-0.5" size={16} />
+                    <div>
+                      <h4 className="text-sm font-bold text-navy">{item.t}</h4>
+                      <p className="text-xs text-slate-500 mt-0.5">{item.d}</p>
                     </div>
                   </div>
                 ))}
