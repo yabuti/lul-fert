@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[forms.notification]]
+  event = "submission"
+  email = "yeabsragetachew6789@gmail.com"
+  subject = "New contact from Lul Fert website"
+
+[[forms.notification]]
+  event = "submission"
+  email = "yeabsiraterefe21@gmail.com"
+  subject = "New contact from Lul Fert website"

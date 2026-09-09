@@ -132,15 +132,14 @@ function Hero() {
         </div>
 
         {/* Parallax device image — fills the right side on desktop */}
-        <div className="hidden lg:block flex-1 w-full relative">
-          <motion.div style={{ x, rotate, y }} className="relative">
+        <div className="flex-1 w-full relative max-w-md lg:max-w-none mx-auto">
+          <motion.div style={{ x, rotate, y }} className="hidden lg:block relative">
             <img
               src="/hero-devices.png"
               alt="Social media and website on devices"
               onError={(e) => (e.currentTarget.style.display = 'none')}
               className="w-full h-auto"
             />
-            {/* Floating stats overlay */}
             <motion.div className="absolute -top-3 -right-2 bg-white rounded-2xl shadow-lg border border-sky-soft px-4 py-3">
               <div className="flex items-center gap-2">
                 <Users className="text-sky-dark" size={16} />
@@ -151,6 +150,14 @@ function Hero() {
               </div>
             </motion.div>
           </motion.div>
+          <div className="lg:hidden relative">
+            <img
+              src="/hero-devices.png"
+              alt="Social media and website on devices"
+              onError={(e) => (e.currentTarget.style.display = 'none')}
+              className="w-full h-auto"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -505,10 +512,16 @@ function Works() {
 function Contact() {
   const [form, setForm] = useState({ name: '', email: '', service: '', message: '' })
   const [done, setDone] = useState(false)
+  const [error, setError] = useState(false)
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
   const submit = (e) => {
     e.preventDefault()
-    setDone(true)
+    const body = new FormData()
+    body.append('form-name', 'contact')
+    Object.entries(form).forEach(([k, v]) => body.append(k, v))
+    fetch('/', { method: 'POST', headers: { Accept: 'application/json' }, body })
+      .then((res) => (res.ok ? setDone(true) : setError(true)))
+      .catch(() => setError(true))
   }
 
   if (done) {
@@ -517,7 +530,19 @@ function Contact() {
         <div className="max-w-md mx-auto bg-white border border-sky-soft rounded-3xl p-10 text-center shadow-lg">
           <CheckCircle2 className="text-sky-dark mx-auto mb-4" size={44} />
           <h3 className="text-2xl font-black text-navy mb-2">Thank You!</h3>
-          <p className="text-slate-500">We'll get back to you within 24 hours.</p>
+          <p className="text-slate-500">We'll get back to you within 24 hours at both team emails.</p>
+        </div>
+      </section>
+    )
+  }
+
+  if (error) {
+    return (
+      <section id="contact" className="py-20 px-5">
+        <div className="max-w-md mx-auto bg-white border border-red-200 rounded-3xl p-10 text-center shadow-lg">
+          <h3 className="text-2xl font-black text-navy mb-2">Something went wrong.</h3>
+          <p className="text-slate-500 mb-5">Please try again, or email us directly.</p>
+          <a href="mailto:yeabsragetachew6789@gmail.com" className="text-sky-dark font-semibold">yeabsragetachew6789@gmail.com</a>
         </div>
       </section>
     )
