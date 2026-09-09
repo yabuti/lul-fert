@@ -430,6 +430,18 @@ function Works() {
       link: 'https://www.tiktok.com/@lavish_medspa_diredawa',
     },
     {
+      title: 'Lavish Med Spa Adama',
+      tagline: 'TikTok management — growing brand reach and engagement.',
+      handle: '@lavish_medspa_adama',
+      link: 'https://www.tiktok.com/@lavish_medspa_adama',
+    },
+    {
+      title: 'Lavish Med Spa Addis Ababa',
+      tagline: 'TikTok management — growing brand reach and engagement.',
+      handle: '@lavish_medspa_addisababa',
+      link: 'https://www.tiktok.com/@lavish_medspa_addisababa',
+    },
+    {
       title: 'Blue Ocean Creatives ET',
       tagline: 'TikTok management — community building done right.',
       handle: '@blue_ocean_creatives_et',
