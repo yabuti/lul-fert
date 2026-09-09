@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
   Menu,
@@ -29,7 +29,12 @@ import {
   Box,
   Phone,
   Mail,
+  Shield,
 } from 'lucide-react'
+import Admin from './Admin'
+import { loadWorks } from './worksStore'
+
+const workIcons = { globe: Globe, trending: TrendingUp, bot: Bot, instagram: Instagram }
 
 const Logo = ({ h = 42 }) => (
   <img src="/lul-logo.png" alt="Lul Fert" style={{ height: h }} className="w-auto object-contain" />
@@ -382,72 +387,7 @@ function Services() {
 
 // ---------- OUR WORKS (Social + Website) ----------
 function Works() {
-  const webWorks = [
-    {
-      icon: Globe,
-      title: 'Black Diamond Car Company',
-      tagline: 'Web + Android dealership platform with car listings, bookings, and a customer portal.',
-      link: 'https://blackdiamondcar.com',
-      linkLabel: 'Live Demo',
-      stat: 'Flutter + React',
-      statTxt: 'Web & App',
-    },
-    {
-      icon: TrendingUp,
-      title: 'Fleet Management System',
-      tagline: 'Route tracking and driver monitoring for simple, optimized logistics.',
-      stat: 'React + Django',
-      statTxt: 'Full-Stack',
-    },
-    {
-      icon: Bot,
-      title: 'Pneumonia Detection AI',
-      tagline: 'AI that analyzes chest X-rays to help with early diagnosis.',
-      stat: 'TensorFlow',
-      statTxt: 'AI',
-    },
-    {
-      icon: Bot,
-      title: 'Sign Language Detection AI',
-      tagline: 'Real-time sign language recognition to bridge communication gaps.',
-      link: 'https://github.com/yabuti/sign_language',
-      linkLabel: 'Source Code',
-      stat: 'MediaPipe',
-      statTxt: 'AI',
-    },
-  ]
-  const socialWorks = [
-    {
-      title: 'Blue Ocean Creatives',
-      tagline: 'TikTok management — content, posting, and page growth.',
-      handle: '@blue_ocean_creatives',
-      link: 'https://www.tiktok.com/@blue_ocean_creatives',
-    },
-    {
-      title: 'Lavish Med Spa Dire Dawa',
-      tagline: 'TikTok management — growing brand reach and engagement.',
-      handle: '@lavish_medspa_diredawa',
-      link: 'https://www.tiktok.com/@lavish_medspa_diredawa',
-    },
-    {
-      title: 'Lavish Med Spa Adama',
-      tagline: 'TikTok management — growing brand reach and engagement.',
-      handle: '@lavish_medspa_adama',
-      link: 'https://www.tiktok.com/@lavish_medspa_adama',
-    },
-    {
-      title: 'Lavish Med Spa Addis Ababa',
-      tagline: 'TikTok management — growing brand reach and engagement.',
-      handle: '@lavish_medspa_addisababa',
-      link: 'https://www.tiktok.com/@lavish_medspa_addisababa',
-    },
-    {
-      title: 'Blue Ocean Creatives ET',
-      tagline: 'TikTok management — community building done right.',
-      handle: '@blue_ocean_creatives_et',
-      link: 'https://www.tiktok.com/@blue_ocean_creatives_et',
-    },
-  ]
+  const { webWorks, socialWorks } = loadWorks()
   return (
     <section id="works" className="py-20 px-5">
       <div className="max-w-6xl mx-auto">
@@ -466,11 +406,13 @@ function Works() {
           <div className="flex-1 h-px bg-sky-soft shrink" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-          {webWorks.map((w) => (
-            <div key={w.title} className="group bg-white border border-sky-soft rounded-3xl p-6 flex flex-col hover:shadow-xl hover:border-sky transition-all">
+          {webWorks.map((w) => {
+            const Icon = workIcons[w.icon] || Globe
+            return (
+            <div key={w.id} className="group bg-white border border-sky-soft rounded-3xl p-6 flex flex-col hover:shadow-xl hover:border-sky transition-all">
               <div className="flex items-center justify-between mb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-dark bg-sky-bg rounded-full px-3 py-1">
-                  <w.icon size={13} /> Website
+                  <Icon size={13} /> Website
                 </span>
               </div>
               <h3 className="text-lg font-black text-navy mb-1">{w.title}</h3>
@@ -488,7 +430,8 @@ function Works() {
                 )}
               </div>
             </div>
-          ))}
+            )
+          })}
         </div>
 
         {/* Social works label */}
@@ -498,12 +441,14 @@ function Works() {
           <div className="flex-1 h-px bg-sky-soft shrink" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {socialWorks.map((w) => (
-            <a key={w.title} href={w.link} target="_blank" rel="noreferrer"
+          {socialWorks.map((w) => {
+            const Icon = workIcons[w.icon] || Instagram
+            return (
+            <a key={w.id} href={w.link} target="_blank" rel="noreferrer"
               className="group bg-white border border-sky-soft rounded-3xl p-6 flex flex-col hover:shadow-xl hover:border-sky hover:-translate-y-1 transition-all">
               <div className="flex items-center justify-between mb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-dark bg-sky-bg rounded-full px-3 py-1">
-                  <Instagram size={13} /> Social Media
+                  <Icon size={13} /> Social Media
                 </span>
                 <ArrowUpRight className="text-slate-300 group-hover:text-sky-dark transition-colors" size={20} />
               </div>
@@ -513,7 +458,8 @@ function Works() {
                 <Instagram size={14} /> {w.handle}
               </div>
             </a>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
@@ -687,6 +633,9 @@ function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-6xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-xs text-slate-400">&copy; {new Date().getFullYear()} Lul Fert. All rights reserved.</p>
+          <a href="#/admin" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-sky transition-colors">
+            <Shield size={12} /> Admin
+          </a>
         </div>
       </div>
     </footer>
@@ -695,6 +644,15 @@ function Footer() {
 
 // ---------- APP ----------
 export default function App() {
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  if (hash.startsWith('#/admin')) return <Admin />
+
   return (
     <div className="bg-white">
       <Navbar />
