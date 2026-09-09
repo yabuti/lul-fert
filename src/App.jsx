@@ -183,8 +183,8 @@ function About() {
     {
       icon: Instagram,
       name: 'Yeabsira Terefe',
-      role: 'Social Media Marketing',
-      desc: 'Certified social media marketer leading our social work — strategy, content, reels and Meta ads that grow engaged communities.',
+      role: 'Social Media Manager & Digital Marketer',
+      desc: 'Certified social media manager and digital marketer leading our social work — strategy, content, reels and Meta ads that grow engaged communities.',
       fact: 'Khilx Academy Certified · Meta Ads',
       link: 'https://yeabsiraterefe.netlify.app',
       gradient: 'from-sky-dark to-sky-soft',
