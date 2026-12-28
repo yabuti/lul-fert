@@ -44,8 +44,8 @@ function AdminGate({ onUnlock }) {
   }
 
   return (
-    <div className="min-h-screen bg-sky-bg flex items-center justify-center px-5">
-      <div className="w-full max-w-sm bg-white rounded-3xl border border-sky-soft p-8 shadow-lg">
+    <div className="min-h-screen bg-sky-bg flex items-center justify-center px-4 sm:px-5 py-8">
+      <div className="w-full max-w-sm bg-white rounded-3xl border border-sky-soft p-6 sm:p-8 shadow-lg">
         <div className="w-14 h-14 rounded-2xl bg-sky text-white flex items-center justify-center mb-5 mx-auto">
           {step === 'setup' ? <Shield size={26} /> : <Lock size={26} />}
         </div>
@@ -99,7 +99,7 @@ function WorkForm({ kind, onSave }) {
   }
 
   return (
-    <div className="bg-white border border-sky-soft rounded-3xl p-6 shadow-sm">
+    <div className="bg-white border border-sky-soft rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm">
       <h3 className="font-black text-navy mb-5 flex items-center gap-2">
         <Plus size={18} className="text-sky-dark" /> Add {kind === 'webWorks' ? 'Website / AI' : 'Social Media'} Work
       </h3>
@@ -130,17 +130,17 @@ function WorkForm({ kind, onSave }) {
             </Field>
             <div className="sm:col-span-2">
               <Field label="Icon">
-                <div className="flex gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   {webIcons.map((opt) => (
                     <button
                       key={opt.value}
                       type="button"
                       onClick={() => setForm((f) => ({ ...f, icon: opt.value }))}
-                      className={`flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border text-sm font-semibold transition-colors ${
+                      className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-colors ${
                         form.icon === opt.value ? 'border-sky bg-sky-bg text-sky-dark' : 'border-slate-200 text-slate-500'
                       }`}
                     >
-                      <opt.icon size={16} /> {opt.label}
+                      <opt.icon size={16} /> <span>{opt.label}</span>
                     </button>
                   ))}
                 </div>
@@ -168,7 +168,7 @@ function WorkForm({ kind, onSave }) {
           </>
         )}
         <div className="sm:col-span-2">
-          <button className="inline-flex items-center gap-2 bg-sky text-white font-bold px-6 py-3 rounded-xl hover:bg-sky-dark transition-colors">
+          <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sky text-white font-bold px-6 py-3 rounded-xl hover:bg-sky-dark transition-colors">
             <Plus size={16} /> Add Work
           </button>
         </div>
@@ -180,7 +180,7 @@ function WorkForm({ kind, onSave }) {
 function WorkList({ kind, works, onRemove }) {
   const isWeb = kind === 'webWorks'
   return (
-    <div className="bg-white border border-sky-soft rounded-3xl p-6 shadow-sm">
+    <div className="bg-white border border-sky-soft rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-sm">
       <h3 className="font-black text-navy mb-4">
         Existing {isWeb ? 'Website / AI' : 'Social Media'} Work ({works.length})
       </h3>
@@ -189,17 +189,17 @@ function WorkList({ kind, works, onRemove }) {
           <p className="text-sm text-slate-400">Nothing here yet.</p>
         ) : (
           works.map((w) => (
-            <div key={w.id} className="flex items-center justify-between gap-3 border border-sky-soft rounded-xl px-4 py-3">
+            <div key={w.id} className="flex items-center justify-between gap-3 border border-sky-soft rounded-xl px-3 sm:px-4 py-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  {w.icon === 'instagram' ? <Instagram className="text-sky-dark" size={14} /> : <Globe className="text-sky-dark" size={14} />}
+                  {w.icon === 'instagram' ? <Instagram className="text-sky-dark shrink-0" size={14} /> : <Globe className="text-sky-dark shrink-0" size={14} />}
                   <span className="text-sm font-bold text-navy truncate">{w.title}</span>
                 </div>
                 <p className="text-xs text-slate-500 truncate">{w.tagline}</p>
               </div>
               <button
                 onClick={() => onRemove(removeWork(kind, w.id))}
-                className="shrink-0 p-2 rounded-lg text-red-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+                className="shrink-0 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-red-400 hover:bg-red-50 hover:text-red-600 transition-colors"
                 aria-label={`Delete ${w.title}`}
               >
                 <Trash2 size={16} />
@@ -228,14 +228,14 @@ export default function Admin() {
   }
 
   return (
-    <div className="min-h-screen bg-sky-bg px-5 py-10">
-      <div className="max-w-3xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
+    <div className="min-h-screen bg-sky-bg px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <div className="max-w-4xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <h1 className="text-2xl font-black text-navy">Admin Panel</h1>
             <p className="text-sm text-slate-500">Manage the works shown on the site (saved in this browser for now).</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4 shrink-0">
             <a href="#" className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-dark hover:underline">
               <ArrowLeft size={15} /> View site
             </a>
@@ -251,7 +251,7 @@ export default function Admin() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
           <div>
             <WorkForm kind="webWorks" onSave={setWorks} />
           </div>
